@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "epochs": 300,
+  "image_size": 64,
+  "batch_size": 32,
+  "steps_per_epoch": 161,
+  "total_steps": 48300,
+  "optimizer": "Adam",
+  "lr": 0.0002,
+  "warmup_steps": 500,
+  "grad_clip": 1.0,
+  "ema_decay": 0.999,
+  "amp": true,
+  "T": 1000,
+  "beta_schedule": "linear",
+  "beta_start": 0.0001,
+  "beta_end": 0.02,
+  "loss": "MSE on predicted noise (eps)",
+  "unet": {
+    "base_ch": 96,
+    "ch_mult": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "num_res_blocks": 2,
+    "attn_res": [
+      16
+    ],
+    "dropout": 0.1
+  },
+  "augmentation": "random horizontal + vertical flip",
+  "sampler": "DDPM ancestral sampling, 1000 steps, EMA weights",
+  "train_images": 5179,
+  "eval_samples": 2000,
+  "eval_every": 100,
+  "pixel_range": [
+    -1,
+    1
+  ],
+  "fid": "Ignite default Inception output, 1000 dimensions",
+  "eval_preprocess": "[-1,1] to [0,1], PIL uint8 bilinear resize to 299",
+  "torch": "2.7.1+cu118",
+  "torchvision": "0.22.1+cu118",
+  "ignite": "0.5.5",
+  "unet_parameters": 20118915
+}
